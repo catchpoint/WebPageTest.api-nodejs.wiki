@@ -138,7 +138,7 @@ If `defaults` property is omitted, the following properties are used:
 ### Operations
 * "**<**" → lower than
 * "**>**" → greater than
-* "**<>**" → lower than and equal to
+* "**<>**" → greater than and lower than (range)
 * "**=**" → equal to
 
 ### Single overrides
