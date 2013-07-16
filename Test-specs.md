@@ -136,10 +136,10 @@ If `defaults` property is omitted, the following properties are used:
 * **{expected}**: the defined expected value, eg: _200_
 
 ### Operations
-* "**<**" → lower than
-* "**>**" → greater than
-* "**<>**" → greater than and lower than (range)
-* "**=**" → equal to
+* **\<** → lower than
+* **\>** → greater than
+* **\<\>** → greater than and lower than (range)
+* **=** → equal to
 
 ### Single overrides
 Overriding individual specs labels is also possible by providing `text` in the spec object:
@@ -176,7 +176,7 @@ WebPageTest API Wrapper Test Specs use [Mocha](http://visionmedia.github.io/moch
 * teamcity
 
 ## Jenkins Integration
-Integration with Jenkins and other CI tools is seamless: Using a sync test command with either `--poll` or `--wait` (if Jenkins server is accessible from private instance of WebPageTest server) and specifying `--specs` file or JSON string with either `tap` or `xunit` as `--reporter`.
+Integration with Jenkins and other CI tools is seamless: Using a sync test command with either `--poll` or `--wait` (if Jenkins server is reachable from private instance of WebPageTest server) and specifying `--specs` file or JSON string with either `tap` or `xunit` as `--reporter`.
 
 ### Configuration
 #### TAP
