@@ -194,7 +194,7 @@ _\* TAP plugin installed from Jenkins Plugin Manager_
 ![junit report](http://i.imgur.com/Aktm40H.png)
 
 ## Travis-CI Integration
-Similarly to [Jenkins Integration](./Test-Specs#jenkins-integration), [Travis-CI](https://travis-ci.org/) also requires sync test command via `--poll` option since it's very unlikely Travis-CI workers are reachable from private or public instances of WebPageTest servers. `--specs` obviously is required to test the results but `--reporter` is not so important because Travis-CI relies on the exit status rather than the output format like Jenkins does.
+Similarly to [Jenkins Integration](./Test-specs#jenkins-integration), [Travis-CI](https://travis-ci.org/) also requires sync test command via `--poll` option since it's very unlikely Travis-CI workers are reachable from private or public instances of WebPageTest servers. `--specs` obviously is required to test the results but `--reporter` is not so important because Travis-CI relies on the exit status rather than the output format like Jenkins does.
 
 ### Configuration
 The following is an example of WebPageTest performance test for a contrived Node project in a Github public repo. Add a test script into `package.json` file:
@@ -224,7 +224,7 @@ _\* test script's line-breaks added for code clarity, it should be in a single l
 The test script above will:
 
 1. schedule a test on private instance of WebPageTest hosted on http://webpagetest.example.com which must be publicly reachable from Travis-CI workers
-1. use WebPageTest API Key from `WPT_API_KEY` (environment variable, see [Security](./Test-Specs#security) below)
+1. use WebPageTest API Key from `WPT_API_KEY` (environment variable, see [Security](./Test-specs#security) below)
 1. test http://staging.example.com which must be publicly reachable from WebPageTest agents
 1. run test for first view only
 1. run from location **MYVM** on **Chrome** browser
@@ -257,3 +257,12 @@ env:
 
 ### Report
 ![travis-ci report](http://i.imgur.com/sMLGvQ6.png)
+
+## Drone.io
+Similar but a bit simpler than [Travis-CI Integration](./Test-specs#travis-ci-integration), [Drone.io](https://drone.io/) has a user friendly interface that allows straight-forward and secure configuration.
+
+## Configuration
+![drone.io configuration](http://i.imgur.com/yXbkal1.png)
+
+## Report
+![drone.io configuration](http://i.imgur.com/ysT7M2a.png)
