@@ -192,3 +192,57 @@ _\* TAP plugin installed from Jenkins Plugin Manager_
 
 #### JUnit
 ![junit report](http://i.imgur.com/Aktm40H.png)
+
+## Travis-CI Integration
+Similarly to [Jenkins Integration](./Test-Specs#jenkins-integration), [Travis-CI](https://travis-ci.org/) also requires sync test command via `--poll` option since it's very unlikely Travis-CI workers are reachable from private or public instances of WebPageTest servers. `--specs` obviously is required to test the results but `--reporter` is not so important because Travis-CI relies on the exit status rather than the output format like Jenkins does.
+
+### Configuration
+The following is an example of WebPageTest performance test for a contrived Node project in a Github public repo. Add a test script into `package.json` file:
+```javascript
+{
+  "name": "example",
+  "version": "0.0.1",
+  "dependencies": {
+    "webpagetest": ""
+  },
+  "scripts": {
+    "test": "./node_modules/webpagetest/bin/webpagetest test http://staging.example.com --key $WPT_API_KEY --first --location MYVM:Chrome --poll --timeout 60 --specs specs.json --reporter spec"
+  }
+}
+```
+
+The test script above will:
+
+1. schedule a test for http://staging.example.com which must be publicly reachable from Travis-CI worker
+1. use WebPageTest API Key from `WPT_API_KEY` (environment variable, see [Security](./Test-Specs#security) below)
+1. run test for first view only
+1. run from location **MYVM** on **Chrome** browser
+1. poll results every 5 seconds (default)
+1. timeout in 60 seconds if no results are available
+1. test the results against `specs.json` spec file
+1. output using the **spec** reporter
+
+### Security
+Since tests will be scheduled from public instances of Travis-CI workers WebPageTest API keys (`--key` or `-k`) should be used to prevent abuse, but **do not** put unencrypted API keys in public files. Fortunately Travis-CI provides an easy way to do that via [Secure Environment Variables](http://about.travis-ci.org/docs/user/build-configuration/#Secure-environment-variables) to avoid explicitly passing `$WPT_API_KEY` in the public `.travis.yml` file.
+
+#### Encrypting WebPageTest API Key
+Install **travis** and go to the repo directory:
+```
+gem install travis
+cd repo_dir
+```
+Next, encrypt WebPageTest API Key as a secure environment variable:
+```
+travis encrypt WPT_API_KEY=super_secret_api_key_here --add
+```
+Note that it must run from the repo directory or use `-r` or `--repo` to specify the repo name in the format `user/repo`, e.g.: `marcelduran/webpagetest-api`.
+
+By default the `--add` flag above will append the encrypted string into `.travis.yml` file as:
+```
+env:
+  global:
+    - secure: <encrypted WPT_API_KEY=super_secret_api_key_here string>
+```
+
+### Report
+![travis-ci report](http://i.imgur.com/sMLGvQ6.png)
