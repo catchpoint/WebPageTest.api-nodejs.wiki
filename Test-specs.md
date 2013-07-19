@@ -258,11 +258,15 @@ env:
 ### Report
 ![travis-ci report](http://i.imgur.com/sMLGvQ6.png)
 
+[Live sample report](https://travis-ci.org/marcelduran/travis-playground/builds/9244352)
+
 ## Drone.io
 Similar but a bit simpler than [Travis-CI Integration](./Test-specs#travis-ci-integration), [Drone.io](https://drone.io/) has a user friendly interface that allows straight-forward and secure configuration.
 
-## Configuration
+### Configuration
 ![drone.io configuration](http://i.imgur.com/yXbkal1.png)
 
-## Report
+### Report
 ![drone.io configuration](http://i.imgur.com/ysT7M2a.png)
+
+[Live sample report](https://drone.io/github.com/marcelduran/travis-playground/4)
