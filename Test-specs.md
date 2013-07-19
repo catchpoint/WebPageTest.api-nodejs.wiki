@@ -206,15 +206,26 @@ The following is an example of WebPageTest performance test for a contrived Node
     "webpagetest": ""
   },
   "scripts": {
-    "test": "./node_modules/webpagetest/bin/webpagetest test http://staging.example.com --key $WPT_API_KEY --first --location MYVM:Chrome --poll --timeout 60 --specs specs.json --reporter spec"
+    "test": "./node_modules/webpagetest/bin/webpagetest
+             test http://staging.example.com
+             --server http://webpagetest.example.com
+             --key $WPT_API_KEY
+             --first
+             --location MYVM:Chrome
+             --poll
+             --timeout 60
+             --specs specs.json
+             --reporter spec"
   }
 }
 ```
+_\* test script's line-breaks added for code clarity, it should be in a single line_
 
 The test script above will:
 
-1. schedule a test for http://staging.example.com which must be publicly reachable from Travis-CI worker
+1. schedule a test on private instance of WebPageTest hosted on http://webpagetest.example.com which must be publicly reachable from Travis-CI workers
 1. use WebPageTest API Key from `WPT_API_KEY` (environment variable, see [Security](./Test-Specs#security) below)
+1. test http://staging.example.com which must be publicly reachable from WebPageTest agents
 1. run test for first view only
 1. run from location **MYVM** on **Chrome** browser
 1. poll results every 5 seconds (default)
