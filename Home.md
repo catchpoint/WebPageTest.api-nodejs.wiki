@@ -1,3 +1,3 @@
 Welcome to the webpagetest-api wiki!
 
-[Test Specs](./Test-specs)
+[Test Specs](./wiki/Test-specs)
