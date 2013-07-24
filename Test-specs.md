@@ -175,6 +175,36 @@ WebPageTest API Wrapper Test Specs use [Mocha](http://visionmedia.github.io/moch
 * markdown
 * teamcity
 
+## Test Specs suggestions
+
+### By MIME type
+By either sync testing or just fetching results with the `--breakdown` option, it is possible to test by MIME type:
+
+```javascript
+{
+  "median": {
+    "firstView": {
+      "breakdown": {
+        "js": {
+          "requests": 6,
+          "bytes": 200000
+        },
+        "css": {
+          "requests": 1,
+          "bytes": 50000
+        },
+        "image": {
+          "requests": 10,
+          "bytes": 300000
+        }
+      }
+    }
+  }
+}
+```
+The spec above only allows up to 6 JS requests summing up to 200KB, 1 CSS request up to 50KB and no more than 10 images up to 300KB total.
+
+
 ## Jenkins Integration
 Integration with Jenkins and other CI tools is seamless: Using a sync test command with either `--poll` or `--wait` (if Jenkins server is reachable from private instance of WebPageTest server) and specifying `--specs` file or JSON string with either `tap` or `xunit` as `--reporter`.
 
