@@ -22,7 +22,7 @@ Specs are defined following Test Results JSON output whereas `response.data` tre
 
 By running:
 ```bash
-$ webpagetest test http://staging.example.com --first --poll --spec testspecs.json
+$ webpagetest test http://staging.example.com --first --poll --specs testspecs.json
 ```
 After tested and returning the following test results:
 ```javascript
