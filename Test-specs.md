@@ -9,7 +9,7 @@ Specs are defined following Test Results JSON output whereas `response.data` tre
 {
   "median": {
     "firstView": {
-      "requests": 20
+      "requests": 20,
       "render": 400,
       "loadTime": 3000,
       "score_gzip": {
