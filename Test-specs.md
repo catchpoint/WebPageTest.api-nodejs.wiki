@@ -204,6 +204,24 @@ By either sync testing or just fetching results with the `--breakdown` option, i
 ```
 The spec above only allows up to 6 JS requests summing up to 200KB, 1 CSS request up to 50KB and no more than 10 images up to 300KB total.
 
+### By Processing Breakdown
+When sync testing in Chrome with the `--timeline` option, it is possible to test by Processing Breakdown:
+
+```javascript
+{
+  "run": {
+    "firstView": {
+      "processing": {
+        "RecalculateStyles": 1300,
+        "Layout": 2000,
+        "Paint": 800
+      }
+    }
+  }
+}
+```
+The spec above only allows up to 1300ms of Recalculate Styles, 2000ms of Layout and 800ms of Paint time processing. Thus, avoiding rendering regression once these metrics are know by measuring multiple times from previous tests.
+
 
 ## Jenkins Integration
 Integration with Jenkins and other CI tools is seamless: Using a sync test command with either `--poll` or `--wait` (if Jenkins server is reachable from private instance of WebPageTest server) and specifying `--specs` file or JSON string with either `tap` or `xunit` as `--reporter`.
