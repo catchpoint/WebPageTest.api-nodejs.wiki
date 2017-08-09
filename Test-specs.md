@@ -160,7 +160,7 @@ WebPageTest
 ```
 
 ## Reporter
-WebPageTest API Wrapper Test Specs use [Mocha](http://visionmedia.github.io/mocha/) to build and run test suite. The following [reporters](http://visionmedia.github.io/mocha/#reporters) are available:
+WebPageTest API Wrapper Test Specs use [Mocha](http://mochajs.org/) to build and run test suites. The following [reporters](https://mochajs.org/#reporters) are available:
 * dot (default)
 * spec
 * tap
@@ -245,7 +245,7 @@ _\* TAP plugin installed from Jenkins Plugin Manager_
 Similarly to [Jenkins Integration](./Test-specs#jenkins-integration), [Travis-CI](https://travis-ci.org/) also requires sync test command via `--poll` option since it's very unlikely Travis-CI workers are reachable from private or public instances of WebPageTest servers. `--specs` obviously is required to test the results but `--reporter` is not so important because Travis-CI relies on the exit status rather than the output format like Jenkins does.
 
 ### Configuration
-The following is an example of WebPageTest performance test for a contrived Node project in a Github public repo. Add a test script into `package.json` file:
+The following is an example of WebPageTest performance test for a contrived Node project in a GitHub public repo. Add a test script into `package.json` file:
 ```javascript
 {
   "name": "example",
