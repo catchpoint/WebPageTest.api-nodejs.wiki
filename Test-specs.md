@@ -129,6 +129,69 @@ If `defaults` property is omitted, the following properties are used:
   }
 ```
 
+### Finding Files using Regex
+## You might want to keep a budget on your individual external resources like app.js, app.css, particular font file and etc. you can do the same with Regex Matching here is an example.
+
+```
+"median": {
+          "firstView": {
+            "requests": {
+              "find": [{
+                  "key": "url",
+
+                  "pattern": "^/assets/.*/.*/_next/static/.*/pages/_app.js$",
+                  "spec": {
+                    "objectSizeUncompressed": {
+                      "max": 295400
+                    }
+                  }
+                },
+                {
+                  "key": "url",
+
+                  "pattern": "^/assets/.*/.*/_next/static/.*/pages/index.js$",
+                  "spec": {
+                    "objectSizeUncompressed": {
+                      "max": 742400
+                    }
+                  }
+                },
+                {
+                  "key": "url",
+
+                  "pattern": "^/assets/.*/.*/_next/static/chunks/commons.*.js$",
+                  "spec": {
+                    "objectSizeUncompressed": {
+                      "max": 1153533
+                    }
+                  }
+                },
+                {
+                  "key": "url",
+
+                  "pattern": "^/assets/.*/.*/_next/static/runtime/main-.*.js$",
+                  "spec": {
+                    "objectSizeUncompressed": {
+                      "max": 17010
+                    }
+                  }
+                },
+                {
+                  "key": "url",
+
+                  "pattern": "^/assets/.*/.*/_next/static/chunks/commons.*.chunk.css$",
+                  "spec": {
+                    "objectSizeUncompressed": {
+                      "max": 43200
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+```
+
 ### Text template tags
 * **{metric}**: metric name, eg: _median.firstView.loadTime_
 * **{actual}**: the value returned from the actual test results, eg: _300_
