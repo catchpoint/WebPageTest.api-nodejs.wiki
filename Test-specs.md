@@ -130,7 +130,7 @@ If `defaults` property is omitted, the following properties are used:
 ```
 
 ### Finding Files using Regex
-## You might want to keep a budget on your individual external resources like app.js, app.css, particular font file and etc. you can do the same with Regex Matching here is an example.
+You might want to keep a budget on your individual external resources like app.js, app.css, particular font file and etc. you can do the same with Regex Matching here is an example.
 
 ```
 "median": {
