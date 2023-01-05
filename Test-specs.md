@@ -229,7 +229,7 @@ You might want to keep a budget on your individual external resources like app.j
 
 ### Single overrides
 Overriding individual specs labels is also possible by providing `text` in the spec object:
-```javascript
+```json
 {
   "median": {
     "firstView": {
