@@ -270,7 +270,7 @@ WebPageTest API Wrapper Test Specs use [Mocha](http://mochajs.org/) to build and
 ### By MIME type
 By either sync testing or just fetching results with the `--breakdown` option, it is possible to test by MIME type:
 
-```javascript
+```json
 {
   "median": {
     "firstView": {
@@ -297,7 +297,7 @@ The spec above only allows up to 6 JS requests summing up to 200KB, 1 CSS reques
 ### By Processing Breakdown
 When sync testing in Chrome with the `--timeline` option, it is possible to test by Processing Breakdown:
 
-```javascript
+```json
 {
   "run": {
     "firstView": {
@@ -336,7 +336,7 @@ Similarly to [Jenkins Integration](./Test-specs#jenkins-integration), [Travis-CI
 
 ### Configuration
 The following is an example of WebPageTest performance test for a contrived Node project in a GitHub public repo. Add a test script into `package.json` file:
-```javascript
+```json
 {
   "name": "example",
   "version": "0.0.1",
