@@ -5,7 +5,7 @@ Test specs allow any Test Result coming from either `results` command directly o
 Specs are defined following Test Results JSON output whereas `response.data` tree structure returned from `results` command is traversed and all matching leaves from test **specs** definition are compared. e.g.:
 
 `testspecs.json`:
-```javascript
+```json
 {
   "median": {
     "firstView": {
@@ -69,7 +69,7 @@ By default all comparisons operations are \< (lower than), except when an object
 
 #### Examples
 Lower than comparison
-```javascript
+```json
 {
   "median": {
     "firstView": {
@@ -79,7 +79,7 @@ Lower than comparison
 }
 ```
 or
-```javascript
+```json
 {
   "median": {
     "firstView": {
@@ -92,32 +92,47 @@ or
 ```
 
 Greater than comparison
-```javascript
-{ "median": { "firstView": {
-  "score_gzip": { "min": 75 }
-}}}
+```json
+{
+  "median": {
+    "firstView": {
+      "score_gzip": {
+        "min": 75
+      }
+    }
+  }
+}
 ```
 
 Range comparison
-```javascript
-{ "median": { "firstView": {
-  "requests": { "min": 10, "max": 30 }
-}}}
+```json
+{
+  "median": {
+    "firstView": {
+      "requests": {
+        "min": 10,
+        "max": 30
+      }
+    }
+  }
+}
 ```
 
 ### Defaults
 It is possible to optionally define default operations and label templates inside `defaults` property in the `specs` JSON file:
-```javascript
+```json
 {
   "defaults": {
     "suiteName": "Performance Test Suite for example.com",
     "text": ": {actual} should be {operation} {expected} for {metric}",
     "operation": ">"
   },
-  "median": { "firstView": {
-    "score_gzip": 80,
-    "score_keep-alive": 80
-  }}
+  "median": {
+    "firstView": {
+      "score_gzip": 80,
+      "score_keep-alive": 80
+    }
+  }
 }
 ```
 Test suite name and specs texts will be used in the test output and both scores should be greater than 80 as follows:
@@ -142,64 +157,62 @@ If `defaults` property is omitted, the following properties are used:
 ### Finding Files using Regex
 You might want to keep a budget on your individual external resources like app.js, app.css, particular font file and etc. you can do the same with Regex Matching here is an example.
 
-```
-"median": {
-          "firstView": {
-            "requests": {
-              "find": [{
-                  "key": "url",
-
-                  "pattern": "^/assets/.*/.*/_next/static/.*/pages/_app.js$",
-                  "spec": {
-                    "objectSizeUncompressed": {
-                      "max": 295400
-                    }
-                  }
-                },
-                {
-                  "key": "url",
-
-                  "pattern": "^/assets/.*/.*/_next/static/.*/pages/index.js$",
-                  "spec": {
-                    "objectSizeUncompressed": {
-                      "max": 742400
-                    }
-                  }
-                },
-                {
-                  "key": "url",
-
-                  "pattern": "^/assets/.*/.*/_next/static/chunks/commons.*.js$",
-                  "spec": {
-                    "objectSizeUncompressed": {
-                      "max": 1153533
-                    }
-                  }
-                },
-                {
-                  "key": "url",
-
-                  "pattern": "^/assets/.*/.*/_next/static/runtime/main-.*.js$",
-                  "spec": {
-                    "objectSizeUncompressed": {
-                      "max": 17010
-                    }
-                  }
-                },
-                {
-                  "key": "url",
-
-                  "pattern": "^/assets/.*/.*/_next/static/chunks/commons.*.chunk.css$",
-                  "spec": {
-                    "objectSizeUncompressed": {
-                      "max": 43200
-                    }
-                  }
-                }
-              ]
+```json
+{
+  "median": {
+    "firstView": {
+      "requests": {
+        "find": [
+          {
+            "key": "url",
+            "pattern": "^/assets/.*/.*/_next/static/.*/pages/_app.js$",
+            "spec": {
+              "objectSizeUncompressed": {
+                "max": 295400
+              }
+            }
+          },
+          {
+            "key": "url",
+            "pattern": "^/assets/.*/.*/_next/static/.*/pages/index.js$",
+            "spec": {
+              "objectSizeUncompressed": {
+                "max": 742400
+              }
+            }
+          },
+          {
+            "key": "url",
+            "pattern": "^/assets/.*/.*/_next/static/chunks/commons.*.js$",
+            "spec": {
+              "objectSizeUncompressed": {
+                "max": 1153533
+              }
+            }
+          },
+          {
+            "key": "url",
+            "pattern": "^/assets/.*/.*/_next/static/runtime/main-.*.js$",
+            "spec": {
+              "objectSizeUncompressed": {
+                "max": 17010
+              }
+            }
+          },
+          {
+            "key": "url",
+            "pattern": "^/assets/.*/.*/_next/static/chunks/commons.*.chunk.css$",
+            "spec": {
+              "objectSizeUncompressed": {
+                "max": 43200
+              }
             }
           }
-        }
+        ]
+      }
+    }
+  }
+}
 ```
 
 ### Text template tags
@@ -217,12 +230,16 @@ You might want to keep a budget on your individual external resources like app.j
 ### Single overrides
 Overriding individual specs labels is also possible by providing `text` in the spec object:
 ```javascript
-{ "median": { "firstView": {
-  "loadTime": {
-    "text": "page load time took {actual}ms and should be no more than {expected}ms",
-    "max": 3000
+{
+  "median": {
+    "firstView": {
+      "loadTime": {
+        "text": "page load time took {actual}ms and should be no more than {expected}ms",
+        "max": 3000
+      }
+    }
   }
-}}}
+}
 ```
 Which outputs:
 ```shell
