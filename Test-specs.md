@@ -70,9 +70,13 @@ By default all comparisons operations are \< (lower than), except when an object
 #### Examples
 Lower than comparison
 ```javascript
-{ "median": { "firstView": {
-  "render": 400
-}}}
+{
+  "median": {
+    "firstView": {
+      "render": 400
+    }
+  }
+}
 ```
 or
 ```javascript
