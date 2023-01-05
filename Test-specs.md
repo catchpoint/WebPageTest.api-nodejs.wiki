@@ -80,9 +80,15 @@ Lower than comparison
 ```
 or
 ```javascript
-{ "median": { "firstView": {
-  "render": { "max": 400 }
-}}}
+{
+  "median": {
+    "firstView": {
+      "render": {
+        "max": 400
+      }
+    }
+  }
+}
 ```
 
 Greater than comparison
